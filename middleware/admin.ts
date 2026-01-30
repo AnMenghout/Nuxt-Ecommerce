@@ -1,0 +1,12 @@
+// middleware/admin.ts
+export default defineNuxtRouteMiddleware(async () => {
+  const { user } = useUserSession();
+
+  if (!user.value) {
+    return navigateTo("/auth/login");
+  }
+
+  if (user.value.role !== "ADMIN") {
+    return navigateTo("/auth/login");
+  }
+});
